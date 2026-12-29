@@ -15,7 +15,7 @@ When your library or your rules change, the next sync uploads what is missing an
 
 I made it for myself. It works well here, so I'm sharing it, but **this is a beta**: read the "Compatibility" section before installing it.
 
-[SCREENSHOT: the plugin page, with a rule and the results]
+![The plugin page](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/refs/heads/main/sources/CloudMediaBackup/images/main%20page.png)
 
 ## What it backs up, and what it doesn't
 
@@ -63,6 +63,8 @@ Then:
 
 You connect to Mega with `rclone config`, in a terminal, so the plugin never sees your password.
 
+![The setup guide](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/refs/heads/main/sources/CloudMediaBackup/images/setup.png)
+
 ## How to use it
 
 1. Add a rule and save.
@@ -107,15 +109,21 @@ The available conditions:
 | Technical | duration, codec | scenes |
 | Gallery | number of images, zip or folder, photographer | galleries |
 
+![Choosing the conditions](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/refs/heads/main/sources/CloudMediaBackup/images/filters.png)
+
 Each rule shows how many scenes and galleries it matches, and their total size. This count ignores any exclusions.
 
-You can also write **exclusions**, which win over the rules. And on the page of a scene or gallery, a menu lets you choose "Always back up" or "Never back up". That choice wins over everything else.
+![An active rule](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/refs/heads/main/sources/CloudMediaBackup/images/rule.png)
+
+You can also write **exclusions**, which win over the rules. The available conditions are the same as for the rules. Exclusions take priority over the rules.
+
+Finally, on the page of a given scene or gallery, you can choose "Always back up" or "Never back up". That choice wins over everything else.
+
+![Individual choice](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/refs/heads/main/sources/CloudMediaBackup/images/individual.png)
 
 So the order of priority is: individual choice > exclusions > rules.
 
 If your Mega account doesn't have enough free space, the first rules in the list are served first.
-
-[SCREENSHOT: the conditions window]
 
 ## The clouds on the cards
 
@@ -130,7 +138,15 @@ If your Mega account doesn't have enough free space, the first rules in the list
 
 You can put them on the image, below the card with the other small icons, or hide them.
 
-[SCREENSHOT: a few cards with different clouds]
+![Scene cards with the clouds of the plugin](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/refs/heads/main/sources/CloudMediaBackup/images/cards.png)
+
+### The cloud in the top bar
+
+At the top right of Stash, a cloud opens the plugin page. The number on it is how many scenes and galleries are waiting for upload, including those whose last upload failed. It stops at "999+": hover over it to see the exact number.
+
+![The cloud of the plugin in the top bar](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/refs/heads/main/sources/CloudMediaBackup/images/ico.png)
+
+This number updates as you browse Stash, without running a task. When there is nothing to upload, the cloud stays, but without a number.
 
 ## The choices I made
 
@@ -144,7 +160,7 @@ You can put them on the image, below the card with the other small icons, or hid
 
 **Your files stay readable without the plugin.** On Mega, you find the same folders and the same names as at home. You can get everything back from the Mega website or with rclone, even without Stash.
 
-**No restore button.** Recovering a whole library is rare and delicate, and rclone does it well. The steps are in the [restore guide](https://github.com/Pouki-dlb/stash-plugins/blob/main/sources/CloudMediaBackup/RESTORE.md).
+**No restore button.** Recovering a whole library is rare and delicate, and rclone does it well.
 
 **Nothing runs on its own.** There is no scheduled sync: Stash has no scheduler, and I haven't found a solution that is simple and reliable enough on every system.
 
@@ -156,7 +172,7 @@ You can put them on the image, below the card with the other small icons, or hid
 - On Mega, the plugin compares file sizes, not contents.
 - The Mega rubbish bin may count towards your quota. Empty it if needed.
 - The `cloud-media-backup` folder, next to the Stash configuration, holds your rules and the list of what was uploaded. Back it up along with the Stash database.
-- The full restore procedure has only been checked by an automated test, on a few small files. Nobody has followed it at full scale from Mega yet.
+- Restoring a whole library has only been checked by an automated test, on a few small files. Nobody has done it at full scale from Mega yet.
 - Don't make it your only backup while it is in beta.
 
 ## Feedback
@@ -166,6 +182,6 @@ What I'd most like to know:
 1. Does the installation go smoothly on Docker, macOS and Windows? If not, at which step does it get stuck?
 2. Which cloud service do you use? I'll add the most requested ones, one at a time.
 
-If something goes wrong, start with the [troubleshooting table](https://github.com/Pouki-dlb/stash-plugins/blob/main/sources/CloudMediaBackup/RESTORE.md#troubleshooting). If that doesn't help, run **Diagnostic** at the top of the page, and send me its result, your system and your Stash version. Read the logs before posting them: they contain your file names.
+If something goes wrong, run **Diagnostic** at the top of the page, and send me its result, your system and your Stash version. Read the logs before posting them: they contain your file names.
 
 Source code: https://github.com/Pouki-dlb/stash-plugins/tree/main/sources/CloudMediaBackup
