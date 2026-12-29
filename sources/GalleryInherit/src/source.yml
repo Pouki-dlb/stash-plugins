@@ -1,0 +1,19 @@
+name: Gallery Inherit
+description: Adds a button to a gallery's edit form that fills it in from the linked scene, for you to review before saving.
+version: 1.0.0
+url: https://discourse.stashapp.cc/c/plugins/18/none
+
+ui:
+  javascript:
+    - GalleryInherit.js
+  css:
+    - GalleryInherit.css
+
+# Pas de bloc settings, et c'est un choix.
+#
+# Tout le comportement est arrêté : les champs recopiés, l'écrasement
+# systématique, le choix de la scène quand il y en a plusieurs. Un réglage est
+# une surface de compatibilité définitive — une clé écrite une fois dans la
+# config d'un utilisateur ne peut plus jamais être réemployée pour autre chose
+# (voir le trou laissé au numéro 07 dans PanicButton). On n'en ouvre pas tant
+# qu'une question n'est pas réellement ouverte.

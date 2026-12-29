@@ -1,0 +1,23 @@
+{
+  "//": "Compile uniquement les helpers sans DOM, en CommonJS, pour que Node puisse les charger. Le reste du plugin dépend de window.PluginApi ou du formulaire de Stash et ne se vérifie qu'en navigateur.",
+  "compilerOptions": {
+    "target": "es2017",
+    "lib": ["es2017", "dom"],
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "baseUrl": "..",
+    "paths": {
+      "@helpers/*": ["./src/helpers/*"]
+    },
+    "outDir": "./.build"
+  },
+  "files": [
+    "../src/helpers/plan.ts",
+    "../src/helpers/gql.ts",
+    "../types/GalleryInherit.d.ts"
+  ]
+}

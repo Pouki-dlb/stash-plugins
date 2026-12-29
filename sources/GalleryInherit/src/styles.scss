@@ -1,0 +1,51 @@
+/**
+ * Nommage aligné sur le reste du dépôt : simple tiret pour les parties d'un
+ * bloc, comme Stash l'écrit lui-même.
+ *
+ * Tout est cantonné au panneau d'édition d'une galerie. Les ancres du plugin
+ * existent partout où Stash rend un select, mais elles sont invisibles et
+ * aucune règle d'ici ne les concerne.
+ */
+:root {
+  --gi-gap: 0.5rem;
+}
+
+/**
+ * La colonne du champ Scenes devient une ligne : le select à gauche, qui prend
+ * la place restante, le bouton à droite.
+ *
+ * `> div` vise la colonne et non l'étiquette, qui est un <label>. Le
+ * `min-width: 0` sur le select est ce qui l'autorise à rétrécir : sans lui, un
+ * enfant flex refuse de passer sous sa largeur de contenu, et le bouton serait
+ * poussé hors du cadre dès qu'une scène porte un nom long.
+ */
+#gallery-edit-details .form-group[data-field="scene_ids"] > div {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--gi-gap);
+
+  > .react-select {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+/**
+ * Le bouton est aligné sur la première ligne du select, quelle que soit la
+ * hauteur prise par les pastilles en dessous.
+ */
+.gi-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/**
+ * Les étiquettes du menu peuvent être des chemins de fichiers entiers : on les
+ * coupe plutôt que de laisser le menu s'étendre à la largeur de l'écran. Le
+ * texte complet reste dans l'infobulle.
+ */
+.gi-menu .dropdown-item {
+  max-width: 24rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
