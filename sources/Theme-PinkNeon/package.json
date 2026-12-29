@@ -1,6 +1,6 @@
 {
   "name": "theme-pinkneon",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Pink Neon is a dark, elegantly neon-tinted theme.",
   "main": "./PinkNeon.css",
   "scripts": {

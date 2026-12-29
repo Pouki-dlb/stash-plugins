@@ -14,10 +14,9 @@
       Le rose est un ACCENT : texte, soulignement, petit indicateur. Les fonds des
       éléments interactifs restent transparents.
 
-   3. COMPORTEMENT « ONGLET » — c'est LE motif récurrent (menu du header, onglets de
-      scène .nav-tabs, menu Settings .nav-pills, compteurs .card-popovers, menus ⋮
-      Operations, pilules de filtre .modifier-option, modes d'édition de masse
-      .button-group-above, en-têtes d'accordéon de la sidebar .collapse-button…) :
+   3. COMPORTEMENT « ONGLET » — réservé à la NAVIGATION et aux choix de mode (menu du
+      header, onglets de scène .nav-tabs, menu Settings .nav-pills, modes d'édition de
+      masse .button-group-above) :
         • repos    : texte BLANC, pas de fond, pas de soulignement ;
         • survol   : texte blanc + SOULIGNEMENT ROSE qui BRILLE ;
         • actif/sélectionné/cliqué : texte ROSE + soulignement rose PERSISTANT.
@@ -25,14 +24,14 @@
       jamais par un changement de hauteur (pas de saut de layout).
 
    4. LE HALO DE SOULIGNEMENT NE BRILLE QU'AU SURVOL. Un trait qui persiste pour une
-      autre raison (onglet actif, menu déroulé, focus gardé après un clic) reste
+      autre raison (onglet actif, focus gardé après un clic) reste
       affiché mais NE brille PLUS. Techniquement : pseudo-élément ::before posé
       uniquement en :hover (voir « 7 bis »), variable --pink-underline-glow. Seule la
       BARRE brille, pas le cadre du bouton.
 
    5. GLOWS D'ICÔNES = drop-shadow, PAS box-shadow. Les petites icônes d'action
       brillent DANS LEUR PROPRE COULEUR au survol, avec un halo qui épouse la FORME
-      de l'icône (deux drop-shadow empilés). Variables : --icon-glow-red (suppr.,
+      de l'icône (trois drop-shadow empilés). Variables : --icon-glow-red (suppr.,
       croix), --icon-glow-green (ajout, +), --icon-glow-white (disquette, punaise),
       --icon-glow-gray (chevrons). Poser le filter sur le SVG (pas sur le bouton : un
       bouton à fond opaque ferait retomber le halo sur le rectangle). Au survol : la
@@ -441,7 +440,7 @@ input.btn-secondary.form-control:focus {
       (custom-fields, scrape-dialog…) → GLOW BLANC sur le texte (text-shadow) ET le chevron
       (filter sur le SVG). On scope le chevron à .collapse-icon pour NE PAS illuminer la punaise
       (.pin-criterion-button) ni la croix rouge (.remove-criterion-button), qui ont leur propre
-      traitement (§13). Rien d'autre — aucun rose, aucun fond. */
+      traitement (§12). Rien d'autre — aucun rose, aucun fond. */
 .filter-item-header:focus,
 .filter-item-header.focus {
   outline: none;
@@ -630,7 +629,7 @@ div.react-select__control .react-select__multi-value__label {
 }
 
 /* Corrige le halo bleu Bootstrap qui persiste APRÈS un clic (état :focus) sur les
-   boutons de la navbar. On garde le rose, comme au survol. Le :not(:hover) laisse
+   boutons primaires. On garde le rose, comme au survol. Le :not(:hover) laisse
    le survol (et son glow) reprendre la main.
    NB : ces règles de remplissage rose ne s'appliquent PAS aux boutons utilitaires
    du header, traités à part juste en dessous. */
@@ -646,7 +645,7 @@ div.react-select__control .react-select__multi-value__label {
    Même comportement que les onglets d'une scène :
    • repos    : texte blanc, pas de soulignement, pas de fond
    • survol   : soulignement rose (texte blanc conservé)
-   • actif    : soulignement rose + texte rose + fond légèrement foncé
+   • actif    : soulignement rose + texte rose (sans fond)
    Cible : boutons .minimal du .top-nav, hors logo (.brand-link).
    Le !important neutralise les règles de remplissage rose de la section 5. --- */
 
@@ -685,9 +684,7 @@ div.react-select__control .react-select__multi-value__label {
    Le halo suit la FORME de la roue (et non le rectangle du bouton) : on passe par
    filter: drop-shadow() plutôt que box-shadow — comme le glow du cœur favori.
    Il est posé sur le SVG lui-même : drop-shadow épouse la partie OPAQUE de l'élément,
-   donc la roue — même quand le bouton reçoit un fond opaque (état actif / page
-   Settings courante), cas où un filter posé sur le bouton retomberait sur le
-   rectangle. On n'anime PAS le SVG (ce serait écraser la rotation fa-spin) : on anime
+   donc la roue. On n'anime PAS le SVG (ce serait écraser la rotation fa-spin) : on anime
    la variable de flou --gh sur le BOUTON, rendue héritable (@property inherits:true),
    et le SVG la lit pour son drop-shadow. Le pouls vient de --gh, la rotation reste. */
 @property --gh {
@@ -990,8 +987,7 @@ div.react-select__control .react-select__multi-value__label {
    clic/actif (focus/active).
    DEUX composants partagent ce même en-tête (via le composant CollapseButton) :
    • .custom-fields       → version LECTURE SEULE (panneau détails d'un performer/studio…) ;
-   • .custom-fields-input → version ÉDITION (formulaire de création/modif) — c'est celle-ci qui
-     s'affiche ROSE PLEIN sur ta capture. On cible LES DEUX.
+   • .custom-fields-input → version ÉDITION (formulaire de création/modif). On cible LES DEUX.
    COMPORTEMENT VOULU : texte BLANC au repos, et au survol UNIQUEMENT un GLOW BLANC (texte +
    chevron). Rien d'autre — aucun rose, aucun fond, aucun effet au clic ni à l'ouverture.
    SCOPING STRICT (règle d'or §8) : ciblé via les conteneurs .custom-fields / .custom-fields-input
@@ -1032,7 +1028,7 @@ div.react-select__control .react-select__multi-value__label {
    • .setting .collapse-button → accordéons des RÉGLAGES (ex. Settings ▸ Plugins : « Triggers on »
      des hooks, réglages/description d'un plugin). .setting est la classe des lignes de réglages
      → ne touche PAS le .setting-group-collapse-button des accordéons de GROUPE (classe différente,
-     traité en gris §13).
+     traité en gris §12).
    Même traitement « icône blanche » : blanc au repos, glow BLANC au survol (texte + chevron), rien
    d'autre. Scopé à ces conteneurs → n'affecte aucun autre .btn-primary. */
 .scrape-dialog .collapse-button,
@@ -1184,15 +1180,30 @@ div.react-select__control .react-select__multi-value__label {
    après, qui ne s'applique qu'à ce panneau.
    SPÉCIFICITÉ : (0,2,1) et (0,3,1) → battent respectivement .card hr (0,1,1) et .card:hover hr
    (0,2,1). Aucun !important nécessaire.
-   PORTÉE VOLONTAIRE : scopé au PANNEAU (.scene-markers-panel), pas à la carte
-   (.scene-marker-card). Les mêmes cartes de marqueurs affichées AILLEURS — page Marqueurs
-   globale, rangée de recommandations de l'accueil — gardent donc le tiret rose. Pour étendre
-   l'exception à tous les marqueurs du site, remplacer ici .scene-markers-panel .card par
-   .scene-marker-card. */
+   PORTÉE VOLONTAIRE : scopé au PANNEAU (.scene-markers-panel). Les cartes de marqueurs affichées
+   AILLEURS (.scene-marker-card : page Marqueurs globale, rangée de l'accueil) gardent donc le
+   tiret rose. */
 .scene-markers-panel .card hr,
 .scene-markers-panel .card:hover hr {
   border-color: var(--custom-dark);
   box-shadow: none;
+}
+
+/* Vues MOSAÏQUE (« wall ») des marqueurs, scènes et galeries : au survol du texte posé sur la
+   miniature, Stash SOULIGNE la ligne de titre (pour un marqueur : « titre - timing »). On retire ce
+   soulignement ; le halo blanc commun à tous les liens (section 2) suffit et reste en place.
+   Mêmes sélecteurs que Stash, chargés après → gagnent sans !important. */
+.marker-wall .wall-item-footer:hover .wall-item-title,
+.scene-wall .wall-item-footer:hover .wall-item-title,
+.GalleryWallCard-footer:hover .GalleryWallCard-title {
+  text-decoration: none;
+}
+
+/* Barre de défilement de l'APERÇU des cartes (HoverScrubber : souris en bas de la miniature, on
+   parcourt les images de la scène de gauche à droite). Stash la met en ROUGE → rose du thème.
+   À ne pas confondre avec la barre de reprise de lecture (.progress-indicator), non touchée. */
+.hover-scrubber .hover-scrubber-indicator .hover-scrubber-indicator-marker {
+  background-color: var(--custom-pink);
 }
 
 /* Volume / relief des cartes média (scènes, images, galeries, performers, studios,
@@ -1312,15 +1323,14 @@ div.react-select__control .react-select__multi-value__label {
 /* Menu latéral des Settings (Tasks, Library, Interface, Security, Metadata
    Providers…) — nav-pills. Même effet que les onglets :
    • survol : soulignement rose (texte inchangé)
-   • actif  : soulignement rose + texte rose + fond foncé. */
+   • actif  : soulignement rose + texte rose, sans fond. */
 .nav-pills .nav-link {
   border-bottom: 2px solid transparent;
   transition: color var(--t), border-color var(--t), background-color var(--t);
 }
 
 .nav-pills .nav-link:hover {
-  /* Texte blanc au survol (on annule le a:hover rose de la section 2) — seul le
-     soulignement passe au rose. L'item actif reste rose (règle plus spécifique). */
+  /* Texte blanc au survol — seul le soulignement passe au rose. L'item actif reste rose (règle plus spécifique). */
   color: #f5f8fa;
   border-bottom-color: var(--custom-pink);
 }
@@ -1339,8 +1349,8 @@ div.react-select__control .react-select__multi-value__label {
    -----------------------------------------------------------------------------
    Partout où un survol fait apparaître un soulignement rose, on fait BRILLER cette
    barre (et elle seule, pas le cadre du bouton), UNIQUEMENT au survol. Un trait qui
-   persiste pour une autre raison (onglet actif, .selected, menu déroulé, header
-   .active, souris partie après un clic) reste souligné mais NE brille PAS, car le
+   persiste pour une autre raison (onglet actif, header .active, souris partie après
+   un clic) reste souligné mais NE brille PAS, car le
    halo n'est posé qu'en :hover.
 
    Technique : un pseudo-élément fin, plein largeur, calé sur le soulignement, dont le
@@ -1400,7 +1410,7 @@ div.react-select__control .react-select__multi-value__label {
    • :not(.btn-danger)   → corbeille de suppression GROUPÉE (garde son halo rouge, section 12) ;
    • :not(.delete-button) → croix ✕ de suppression d'un filtre enregistré, dans la popup « Saved
      Filter » qui s'ouvre DANS la toolbar (.btn-secondary.delete-button) → garde son halo ROUGE
-     (règle .delete-button:hover svg, section 13). Sans ça, la croix brillait en BLANC au survol. */
+     (règle .delete-button:hover svg, section 12). Sans ça, la croix brillait en BLANC au survol. */
 .filtered-list-toolbar .btn svg {
   transition: filter var(--t);
 }
@@ -1710,7 +1720,7 @@ div.react-datepicker {
   color: #f5f8fa !important;
 }
 
-/* En-têtes (jours de la semaine, barre des dropdowns mois/année) : gris clair */
+/* En-têtes (jours de la semaine, barre des dropdowns mois/année) : le gris le plus sombre */
 div.react-datepicker .react-datepicker__header,
 div.react-datepicker .react-datepicker-time__header {
   background-color: var(--custom-darker) !important;
@@ -1747,7 +1757,7 @@ div.react-datepicker .react-datepicker__day--keyboard-selected {
   color: var(--custom-pink) !important;
 }
 
-/* Dropdowns mois / année : fond gris clair, survol des options en gris discret */
+/* Dropdowns mois / année : fond gris le plus sombre, survol des options en gris discret */
 div.react-datepicker .react-datepicker__month-dropdown,
 div.react-datepicker .react-datepicker__year-dropdown {
   background-color: var(--custom-darker) !important;
@@ -1794,6 +1804,29 @@ div.react-datepicker .react-datepicker__navigation:hover .react-datepicker__navi
 
 .sidebar-section {
   border-bottom: 1px solid var(--custom-darker);
+}
+
+/* Bouton qui OUVRE / FERME la sidebar (.sidebar-toggle-button, collé au bord gauche des listes).
+   C'est un .btn-secondary.minimal qu'aucune règle du thème ne captait : à moitié transparent
+   (opacity .5), bordure bleu-gris de Stash, et un fond gris au survol au lieu d'un halo.
+   On l'aligne sur les boutons-icônes de la barre de filtres (section 8) : même fond, même bordure,
+   pleine opacité, et au survol UNIQUEMENT l'icône brille en BLANC (--icon-glow-white sur le SVG).
+   Le !important bat le survol de button.minimal et l'état :active de Bootstrap. */
+.sidebar-toggle-button-container .sidebar-toggle-button,
+.sidebar-toggle-button-container .sidebar-toggle-button:hover,
+.sidebar-toggle-button-container .sidebar-toggle-button:focus,
+.sidebar-toggle-button-container .sidebar-toggle-button:active {
+  background-color: var(--custom-dark) !important;
+  border-color: var(--custom-darker) !important;
+  opacity: 1;
+}
+
+.sidebar-toggle-button-container .sidebar-toggle-button svg {
+  transition: filter var(--t);
+}
+
+.sidebar-toggle-button-container .sidebar-toggle-button:hover svg {
+  filter: var(--icon-glow-white);
 }
 
 /* En-têtes des sections de la sidebar masquable (Saved Filters, Studios, Performers,
@@ -2140,8 +2173,16 @@ input[type="checkbox"] {
   filter: var(--icon-glow-white);
 }
 
-.progress-bar {
-  background-color: var(--custom-dark);
+/* Barres de progression (tâches, migration, Tagger, et plugins qui reprennent le composant
+   Bootstrap) : partie faite en rose, reste en gris. Ciblées via .progress, car Stash donne aussi
+   la classe .progress-bar à la barre de reprise de lecture des cartes, à ne pas toucher ici.
+   Les variantes Bootstrap (.bg-warning…) gardent leur couleur : elles sont en !important. */
+.progress {
+  background-color: var(--custom-gray);
+}
+
+.progress > .progress-bar {
+  background-color: var(--custom-pink);
 }
 
 /* Indicateur de chargement (LoadingIndicator : le cercle qui tourne .spinner-border + le texte
@@ -2225,7 +2266,7 @@ button.btn.favorite-button.not-favorite:active {
 
 /* Survol / focus / clic : pas d'aplat rose derrière le cœur, juste le cœur qui
    « brille » en rose. Le !important est nécessaire ici : les règles roses des
-   boutons primaires (.btn-primary…:hover en 0,5,0 et …:focus en 0,6,0, section 5)
+   boutons primaires (.btn-primary…:active en 0,5,0 et …:focus en 0,6,0, section 5)
    sont plus spécifiques et rempliraient sinon le cœur d'un pavé rose — y compris
    l'état :focus qui persiste APRÈS le clic tant qu'on ne clique pas ailleurs. */
 button.btn.favorite-button:hover,
@@ -2250,7 +2291,7 @@ button.btn.favorite-button:hover svg {
    « briller » CHACUN DANS SA COULEUR au survol, comme les boutons danger/success du
    thème : rouge pour la corbeille, vert pour le +. Le halo épouse la forme de l'icône
    (drop-shadow, pas box-shadow → glow sur la silhouette, pas un rectangle). On empile
-   deux drop-shadows — un serré et vif (le « cœur », façon spread) + un large et doux
+   trois drop-shadows — un serré et vif (le « cœur », façon spread) + deux larges et doux
    (le flou) — pour retrouver la brillance des boutons Settings sans le rectangle. */
 .remove-date-button,
 .add-date-button {
@@ -2359,7 +2400,8 @@ button.stop:hover svg {
   transition: filter var(--t), color var(--t);
 }
 
-/* Disquette → brille en blanc */
+/* Disquette → brille en blanc. NB : la classe .save-button est absente des sources actuelles de
+   Stash → règle sans effet aujourd'hui. */
 .save-button:hover svg {
   color: #f5f8fa;
   filter: var(--icon-glow-white);
@@ -2468,8 +2510,8 @@ button.stop:hover svg {
    • liens de manuel des en-têtes de sections Settings (ManualLink → <a href="…/help/…">),
      ex. onglet Tasks : Library, Generated Content, Maintenance… ;
    • boutons d'aide .help-button des dialogues Generate / Identify (ouverts depuis Tasks).
-   Par défaut ils virent au ROSE au survol (a:hover de la section 2 pour les liens ;
-   .btn-primary.minimal:hover de la section 5 pour les boutons). On les garde BLANCS et on
+   Par défaut les boutons virent au ROSE au survol (.btn-primary.minimal:hover, section 5).
+   On les garde tous BLANCS et on
    les fait BRILLER en blanc au survol (drop-shadow sur le SVG, --icon-glow-white, comme la
    disquette / la punaise). href*="/help/" (et non ^=) pour rester robuste au basename du
    BrowserRouter. Le !important est requis pour battre la règle .btn-primary.minimal:hover
@@ -2497,8 +2539,7 @@ a[href*="/help/"]:hover svg,
    « icône blanche » du thème, comme les chevrons du scene-divider / scrubber : BLANC quel
    que soit l'état, AUCUN fond ni effet de clic, juste un halo BLANC au survol (drop-shadow
    sur le SVG, --icon-glow-white).
-   Scopé à .tagger-container → ne touche PAS le .collapse-button de la SIDEBAR (section 9,
-   lui traité en onglet rose). Le !important bat les règles roses des .btn-primary.minimal
+   Scopé à .tagger-container → ne touche PAS le .collapse-button de la SIDEBAR (section 9). Le !important bat les règles roses des .btn-primary.minimal
    (section 5, plus spécifiques). */
 .tagger-container .collapse-button,
 .tagger-container .collapse-button:hover,
@@ -2696,12 +2737,17 @@ a[href*="/help/"]:hover svg,
 
 /* L'étoile SOUS LE CURSEUR brille en rose (--icon-glow-pink, drop-shadow qui épouse la forme de
    l'étoile). Seul le bouton :hover est visé → seule l'étoile pointée brille ; les étoiles remplies
-   avant elle restent roses sans halo. */
-.rating-stars .btn svg {
+   avant elle restent roses sans halo.
+   EXCEPTION au principe §5 : le filter est posé sur le BOUTON, pas sur le SVG. L'étoile pleine vit
+   dans .filled-star, que Stash met en overflow:hidden (c'est ce qui découpe les demi-étoiles) : un
+   halo posé sur le SVG y était coupé net, d'où un « effet carré ». Posé sur le bouton, il est
+   calculé APRÈS la découpe et se répand librement autour. Sans risque ici : le fond du bouton est
+   forcé transparent juste au-dessus, donc le halo suit bien la forme de l'étoile. */
+.rating-stars .btn {
   transition: filter var(--t);
 }
 
-.rating-stars .btn:hover svg {
+.rating-stars .btn:hover {
   filter: var(--icon-glow-pink);
 }
 
@@ -2842,9 +2888,9 @@ a[href*="/help/"]:hover svg,
 /* -----------------------------------------------------------------------------
    15. PAGE DE CONNEXION (login)
    -----------------------------------------------------------------------------
-   La page de login est servie à part (ui/login/login.html + login.css), MAIS elle charge
-   aussi notre thème via <link href="css"> — chargé APRÈS login.css, donc nos règles
-   gagnent (preuve : le bouton « Login » est déjà rose alors que login.css le met en bleu).
+   La page de login est servie à part (ui/login/login.html + login.css). Elle ne charge que le
+   custom CSS de Stash, via <link href="css"> après login.css : cette section n'a d'effet que si
+   le thème est collé dans le custom CSS, PAS quand il est installé comme plugin.
    Particularité : login.css ne recharge PAS le reboot Bootstrap. Or c'est le reboot qui,
    dans l'app, fait `outline: 0` sur les champs au focus. Sans lui, les champs username /
    password gardaient l'ANNEAU DE FOCUS BLEU par défaut du navigateur — le « bleu » restant.
