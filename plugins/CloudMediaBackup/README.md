@@ -122,7 +122,7 @@ If your Mega account doesn't have enough free space, the first rules in the list
 | Cloud | Meaning |
 | :---: | --- |
 | ![Green, with a check mark](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/main/sources/CloudMediaBackup/images/cloud-backed-up.png) | Backed up |
-| ![Blue, with an arrow](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/main/sources/CloudMediaBackup/images/cloud-waiting.png) | Waiting for upload. "12/40" means only part of it is backed up |
+| ![Blue, with an arrow](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/main/sources/CloudMediaBackup/images/cloud-waiting.png) | Waiting for upload. |
 | ![Orange, with a minus sign](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/main/sources/CloudMediaBackup/images/cloud-to-remove.png) | Will be removed from Mega by the next sync |
 | ![Red, with an exclamation mark](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/main/sources/CloudMediaBackup/images/cloud-failed.png) | The last upload failed |
 | ![Grey, with a cross](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/main/sources/CloudMediaBackup/images/cloud-not-found.png) | Selected, but the file was not found on disk |
