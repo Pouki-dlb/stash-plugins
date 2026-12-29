@@ -174,7 +174,6 @@ This number updates as you browse Stash, without running a task. When there is n
 - On Mega, the plugin compares file sizes, not contents.
 - The Mega rubbish bin may count towards your quota. Empty it if needed.
 - The `cloud-media-backup` folder, next to the Stash configuration, holds your rules and the list of what was uploaded. Back it up along with the Stash database.
-- Restoring a whole library has only been checked by an automated test, on a few small files. Nobody has done it at full scale from Mega yet.
 - Don't make it your only backup while it is in beta.
 
 ## Feedback
