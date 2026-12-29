@@ -29,19 +29,21 @@ I made it for myself. It works well here, so I'm sharing it, but **this is a bet
 
 | Service | Status |
 | --- | --- |
-| Mega | Supported |
+| ![](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/refs/heads/main/sources/CloudMediaBackup/images/mega.png) Mega | Supported |
 
-It is the only one for now: the plugin refuses the others. Technically, it could work with most of the [services rclone supports](https://rclone.org/overview/), since rclone does the uploading. But each one has its quirks (refused file names, duplicates, no rubbish bin...) and has to be tested first.
+It is the only one for now: the plugin refuses the others. Technically, it could work with most of the [services rclone supports](https://rclone.org/overview/), since rclone does the uploading. But each one has its quirks (refused file names, duplicates, no rubbish bin...) and has to be tested first. **Tell me which ones you would like to see supported, and I'll see if I can add them in a future update.**
 
 ### Systems
+
+In theory, Cloud Media Backup should work in every environment Stash supports, as long as the dependencies (listed below) are installed. But since this is a beta and I can't test everywhere (macOS in particular), I'd rather be cautious. **All feedback is welcome, including when everything works.**
 
 | System | Status |
 | --- | --- |
 | Raspberry Pi OS 64-bit (Raspberry Pi 4) | Tested, this is what I run it on |
-| Other Linux | Not tested, but should work |
+| Other Linux | Should work, especially on Debian and Ubuntu: Raspberry Pi OS is based on Debian. Not tried yet |
 | Windows | Automated tests pass, not yet tried with a real Stash and a real Mega account |
-| macOS | Not tested |
-| Docker | Not tested |
+| macOS | Not tested. I don't have the hardware |
+| Docker | Not tested. I don't know this tool at all |
 
 The setup guide gives the commands for all of these, but I couldn't try them all. If one of them is wrong, please tell me.
 
