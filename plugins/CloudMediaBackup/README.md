@@ -88,6 +88,8 @@ The **Simultaneous uploads** setting is the number of files sent at the same tim
 | 4 | 52 MiB/s | about 75% |
 | 5 | no faster | busier |
 
+![A sync in progress](https://raw.githubusercontent.com/Pouki-dlb/stash-plugins/refs/heads/main/sources/CloudMediaBackup/images/sync.png)
+
 **Why it is faster:** rclone cuts each file into chunks and, for Mega, it waits for one chunk to arrive before sending the next. A single file therefore spends part of its time waiting, and the connection is not fully used. With several files, some move forward while the others wait.
 
 **Why it doesn't always work:** as soon as the connection, the disk, the CPU or Mega reaches its limit, one more upload brings nothing: they all share the same speed. And since files are encrypted before they are sent to Mega, each extra upload also keeps the CPU busier.
