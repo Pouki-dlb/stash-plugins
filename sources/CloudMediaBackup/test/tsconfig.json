@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "es2017",
+    "lib": ["es2019", "dom"],
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "strict": true,
+    "skipLibCheck": true,
+    "types": [],
+    "outDir": "./.build"
+  },
+  "files": ["../src/helpers/conditions.ts", "../src/helpers/rules.ts", "../src/helpers/status.ts", "../src/helpers/settings.ts", "../src/helpers/setup.ts", "../src/helpers/live.ts"]
+}

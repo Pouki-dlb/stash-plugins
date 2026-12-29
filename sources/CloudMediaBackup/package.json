@@ -1,0 +1,28 @@
+{
+  "name": "cloudmediabackup",
+  "version": "0.1.0",
+  "description": "Selective backup of a Stash library to Mega.",
+  "main": "./src/main.tsx",
+  "scripts": {
+    "build": "webpack --config webpack.prod.js",
+    "dev": "webpack --config webpack.dev.js",
+    "test": "tsc -p test/tsconfig.json && node test/rules.test.js && node test/status.test.js && node test/settings.test.js && node test/setup.test.js && node test/live.test.js",
+    "watch": "webpack --config webpack.dev.js --watch"
+  },
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "copy-webpack-plugin": "^12.0.2",
+    "css-loader": "^7.1.2",
+    "css-minimizer-webpack-plugin": "^7.0.0",
+    "mini-css-extract-plugin": "^2.9.0",
+    "sass": "^1.77.6",
+    "sass-loader": "^14.2.1",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.5.3",
+    "webpack": "^5.92.1",
+    "webpack-cli": "^5.1.4",
+    "webpack-merge": "^6.0.1"
+  }
+}

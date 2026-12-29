@@ -1,0 +1,562 @@
+// The conditions dialog is drawn outside the page.
+.cmb-page,
+.cmb-dialog {
+  .cmb-row {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .cmb-auto {
+    width: auto;
+  }
+
+  .cmb-number {
+    width: 5.5rem;
+  }
+
+  .cmb-text {
+    flex: 1 1 12rem;
+    width: auto;
+  }
+
+  .cmb-date {
+    width: 15rem;
+  }
+
+  .cmb-select {
+    flex: 1 1 18rem;
+    min-width: 0;
+  }
+}
+
+.cmb-dialog {
+  .cmb-group {
+    padding: 0.75rem 1.25rem 0.25rem;
+  }
+
+  .modal-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .criterion-list .cmb-unavailable .filter-item-header {
+    cursor: not-allowed;
+
+    > * {
+      opacity: 0.5;
+    }
+  }
+
+  // In the header, to stay visible when the list scrolls.
+  .cmb-chosen {
+    margin: 0;
+    max-height: 11rem;
+    overflow-y: auto;
+    padding: 0.5rem 0.75rem;
+    width: 100%;
+
+    ul {
+      margin: 0.25rem 0;
+      padding-left: 1.25rem;
+    }
+  }
+}
+
+.cmb-page {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 1rem;
+
+  h4 {
+    margin: 2rem 0 0.5rem;
+  }
+
+  // The slight offset with the headings comes from Stash, whose settings have the same one: we keep it.
+  .card {
+    margin-bottom: 0.75rem;
+    padding: 1rem;
+  }
+
+  .cmb-rules,
+  .cmb-panel {
+    margin-top: 0;
+  }
+
+  .cmb-panel {
+    p {
+      margin: 0;
+    }
+
+    .collapsible-section > :first-child {
+      margin-top: 0.75rem;
+    }
+
+    // A card stretches its buttons over its full width.
+    .card > .btn {
+      align-self: flex-start;
+    }
+  }
+
+  .cmb-step {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+
+    > span {
+      flex: 0 0 1.5rem;
+      text-align: center;
+    }
+
+    > div {
+      flex: 1;
+      min-width: 0;
+    }
+
+    ol {
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  // One click selects the whole command.
+  .cmb-command {
+    border: 1px solid;
+    border-radius: 0.25rem;
+    color: inherit;
+    margin: 0.5rem 0;
+    padding: 0.5rem 0.75rem;
+    user-select: all;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .cmb-answers {
+    display: grid;
+    gap: 0.25rem 1rem;
+    grid-template-columns: max-content 1fr;
+    margin: 0.5rem 0;
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  .cmb-problem {
+    margin: 0.75rem 0 0;
+    word-break: break-word;
+  }
+
+  .cmb-fold {
+    .setting-group {
+      padding-bottom: 0;
+
+      > .setting {
+        flex-wrap: nowrap;
+        gap: 0.75rem;
+        padding: 0;
+
+        > .cmb-tags {
+          flex: 1;
+          margin-top: 0;
+          min-width: 0;
+        }
+      }
+    }
+
+    // Stash indents the lines of a collapsible section; a list takes the full width.
+    .cmb-list .setting {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
+  // Structure of the Stash settings, but with wider fields.
+  .cmb-rule {
+    // Stash clips whatever overflows a card, and so the menus too.
+    overflow: visible;
+
+    .setting-group {
+      padding-bottom: 0;
+
+      > .setting {
+        flex-wrap: nowrap;
+        gap: 0.75rem;
+        padding: 0;
+
+        > div:first-child {
+          flex: 1;
+          min-width: 0;
+        }
+
+        // Next to the title, not below it.
+        .sub-heading {
+          margin-top: 0;
+        }
+      }
+    }
+
+    h3 {
+      overflow-wrap: anywhere;
+    }
+
+    .collapsible-section {
+      > p {
+        margin: 1rem 0 0;
+      }
+
+      > .setting {
+        margin-left: 0;
+        margin-right: 0;
+
+        > div:first-child {
+          flex: 1 1 12rem;
+        }
+
+        > div:last-child {
+          align-items: center;
+          display: flex;
+          flex: 2 1 22rem;
+          text-align: left;
+
+          > .cmb-row {
+            flex: 1;
+            min-width: 0;
+
+            .btn {
+              margin-left: 0;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .cmb-off .cmb-tags,
+  .cmb-off .cmb-row > h3,
+  .cmb-off .cmb-row > .sub-heading {
+    opacity: 0.5;
+  }
+
+  .cmb-rank {
+    font-weight: normal;
+    margin-right: 0.5rem;
+  }
+
+  .cmb-plus {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+
+    &::before,
+    &::after {
+      border-top: 1px solid;
+      content: "";
+      flex: 1;
+      opacity: 0.3;
+    }
+  }
+
+  .cmb-tags {
+    margin: 0.35rem -5px 0;
+
+    .tag-item {
+      gap: 0.25rem;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      text-align: left;
+      white-space: normal;
+    }
+  }
+
+  .cmb-actions {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: flex-end;
+
+    .setting-group-collapse-button {
+      align-items: center;
+      display: flex;
+      gap: 0.25rem;
+
+      // Outline reserved for keyboard navigation.
+      &:focus:not(:focus-visible) {
+        box-shadow: none;
+      }
+
+      span {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .cmb-push {
+    margin-left: auto;
+  }
+
+  .cmb-check {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .cmb-runs {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+
+  .cmb-run {
+    dl {
+      display: grid;
+      gap: 0.25rem 1rem;
+      grid-template-columns: auto 1fr;
+      margin: 0;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  // Fixed width: the titles stay aligned from one line to the next.
+  .cmb-kind {
+    min-width: 5.5rem;
+
+    + a {
+      flex: 1;
+    }
+  }
+
+  .cmb-mark {
+    min-width: 9rem;
+  }
+
+  // The two icons do not have the same width: the texts stay aligned.
+  .cmb-mark-icon {
+    display: inline-block;
+    text-align: center;
+    width: 1.4em;
+  }
+
+  .cmb-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    // Last line before the button that acts on the list.
+    + * {
+      margin-top: 0.75rem;
+    }
+
+    li {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+    }
+  }
+
+  .cmb-storage p {
+    margin: 0;
+  }
+
+  .cmb-account {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+
+    .cmb-logo {
+      height: 1.75rem;
+      width: 1.75rem;
+    }
+
+    // On a narrow screen, the bar wraps to its own line and fills it.
+    .progress {
+      flex: 1 1 14rem;
+      height: 0.6rem;
+    }
+  }
+
+  .cmb-progress .progress {
+    margin: 0.75rem 0 0.5rem;
+  }
+
+  .cmb-live {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  // A file in progress: more discreet than the total, which comes below.
+  .cmb-upload {
+    margin-top: 0.75rem;
+
+    .cmb-live {
+      justify-content: space-between;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .progress {
+      height: 0.3rem;
+      margin: 0.25rem 0 0;
+    }
+
+    + .progress {
+      margin-top: 1.5rem;
+    }
+  }
+
+  // Stash aligns these fields to the right, without giving them a width.
+  .cmb-settings {
+    margin-top: 0;
+
+    .collapsible-section {
+      > p,
+      .cmb-group > p {
+        margin: 1rem 1.5rem 0 2.5rem;
+      }
+    }
+
+    .cmb-group {
+      > h5 {
+        margin: 1.75rem 1.5rem 0.25rem 1.25rem;
+      }
+
+      > .setting {
+        column-gap: 1.5rem;
+
+        > div:first-child {
+          flex: 1 1 16rem;
+        }
+
+        > div:last-child {
+          flex: 0 1 20rem;
+        }
+      }
+    }
+  }
+
+  .cmb-save {
+    align-items: center;
+    bottom: 1rem;
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    position: sticky;
+    z-index: 10;
+
+    span {
+      margin-right: auto;
+    }
+  }
+}
+
+.cmb-cloud {
+  display: inline-block;
+  line-height: 1.2;
+  position: relative;
+
+  .cmb-symbol {
+    color: #fff;
+    font-size: 0.5em;
+    left: 0;
+    line-height: 1;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    top: 0.95em;
+  }
+
+  // Crossed-out cloud: neither red like a failure, nor a cross like a file that was not found.
+  .cmb-slash {
+    background: currentColor;
+    border-radius: 0.1em;
+    height: 0.16em;
+    left: -4%;
+    position: absolute;
+    top: calc(50% - 0.08em);
+    transform: rotate(-38deg);
+    width: 108%;
+  }
+}
+
+// Placed on the corner of the icon, without making the bar wider.
+.cmb-nav {
+  position: relative;
+
+  .badge {
+    font-size: 0.6rem;
+    left: 65%;
+    margin: 0;
+    padding: 0.15rem 0.3rem;
+    position: absolute;
+    top: -0.55rem;
+  }
+}
+
+// Just to the right of the Stash selection checkbox (0.5rem + 1.2rem wide).
+.cmb-badge {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 1rem;
+  color: #fff;
+  display: flex;
+  font-size: 0.75rem;
+  gap: 0.25rem;
+  left: 2.1rem;
+  padding: 0 0.4rem;
+  position: absolute;
+  top: 0.55rem;
+  z-index: 8;
+
+  .cmb-cloud {
+    font-size: 1.1rem;
+  }
+
+  // The checkbox is larger on a touch screen.
+  @media (hover: none), (pointer: coarse) {
+    left: 2.4rem;
+  }
+
+  // The rating banner takes this corner: we sit right after it.
+  .thumbnail-section:has(.rating-banner) & {
+    left: 7rem;
+  }
+}
+
+.cmb-icon {
+  .btn {
+    align-items: center;
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .cmb-cloud {
+    font-size: 1.1rem;
+  }
+}
+
+.cmb-menu .dropdown-item {
+  gap: 0.35rem;
+}
+
+#stash-menu-cloud-media-backup .cmb-cloud {
+  font-size: 1.1rem;
+}
+
+.cmb-logo {
+  height: 1.2em;
+  vertical-align: -0.25em;
+  width: 1.2em;
+}

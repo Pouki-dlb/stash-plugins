@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    // Stash runs in a modern browser: async/await stays native.
+    "target": "es2017",
+    "lib": ["es2020", "dom"],
+    // "react" = JSX is turned into React.createElement(...).
+    "jsx": "react",
+    "module": "commonjs",
+    "moduleResolution": "node",
+
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*", "types/**/*"]
+}
