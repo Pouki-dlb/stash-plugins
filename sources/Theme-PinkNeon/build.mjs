@@ -1,9 +1,8 @@
 /**
  * Build du thème : PinkNeon.css + PinkNeon.yml -> dist/
  *
- * Le CSS source est volontairement bavard (gros bandeau de principes de design,
- * commentaires de section) : c'est la documentation du thème, elle reste dans la
- * source. dist/ ne contient que ce que Stash a besoin de charger, minifié.
+ * dist/ ne contient que ce que Stash a besoin de charger, sans commentaires et
+ * minifié.
  *
  * Le nom des fichiers de dist/ ne doit pas changer : PinkNeon.yml référence
  * "PinkNeon.css" par ce nom exact.

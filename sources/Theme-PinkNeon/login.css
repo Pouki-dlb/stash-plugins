@@ -1,0 +1,51 @@
+/* Pink Neon - login page
+   Stash does not load plugins on its login page. Paste this into
+   Settings > Interface > Custom CSS (and enable it). It only affects the login page. */
+
+body.login {
+  --login-pink: #e83e8c;
+  --login-white: #d1d7e0;
+  --login-dark: #212830;
+  --login-darker: #151b23;
+
+  /* Same neon light as the theme */
+  --login-neon: 0 0 2px var(--login-pink),
+    0 0 6px color-mix(in srgb, var(--login-pink) 75%, transparent),
+    0 0 14px color-mix(in srgb, var(--login-pink) 35%, transparent);
+
+  background-color: var(--login-dark);
+  color: var(--login-white);
+}
+
+body.login .card {
+  background-color: var(--login-darker);
+}
+
+body.login .text-input {
+  background-color: var(--login-dark);
+  color: var(--login-white);
+  border: 1px solid transparent;
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+body.login .text-input:focus {
+  border-color: var(--login-pink);
+  box-shadow: var(--login-neon);
+  outline: none;
+}
+
+body.login .btn-primary {
+  background-color: var(--login-pink);
+  border-color: var(--login-pink);
+  transition: box-shadow 0.16s ease, text-shadow 0.16s ease;
+}
+
+body.login .btn-primary:hover {
+  box-shadow: var(--login-neon), 0 0 26px 8px color-mix(in srgb, var(--login-pink) 36%, transparent);
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.75), 0 0 10px rgba(255, 255, 255, 0.45);
+}
+
+body.login .btn-primary:focus-visible {
+  outline: 1px solid var(--login-pink);
+  box-shadow: var(--login-neon);
+}
