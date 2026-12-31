@@ -257,7 +257,7 @@ body .top-nav .navbar-brand button {
     height: 17px;
     margin: 0 5px 0 0;
     vertical-align: middle;
-    background: url("/favicon.ico") center / contain no-repeat;
+    background: url("../../favicon.ico") center / contain no-repeat;
   }
 
   &::after {
