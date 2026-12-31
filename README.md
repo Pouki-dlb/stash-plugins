@@ -4,7 +4,7 @@ This is my public repository for some [stash](https://github.com/stashapp/stash 
 
 
 ##### Pink Neon
-Pink Neon is a dark, elegantly neon-tinted theme
+Pink Neon is a dark theme for Stash, with a soft pink glow where it matters
 
 [More details and installation instructions](https://github.com/Pouki-dlb/stash-plugins/tree/main/plugins/Theme-PinkNeon "More details and installation instructions") | [Source code](https://github.com/Pouki-dlb/stash-plugins/tree/main/sources/Theme-PinkNeon "Source code")
 
