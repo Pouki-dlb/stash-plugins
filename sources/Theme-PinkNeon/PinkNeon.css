@@ -251,7 +251,7 @@ body .top-nav .navbar-brand button {
   &::before {
     content: "";
     position: relative;
-    top: -3px;
+    top: -2px;
     display: inline-block;
     width: 17px;
     height: 17px;
