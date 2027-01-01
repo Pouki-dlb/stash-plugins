@@ -1,7 +1,7 @@
 name: Cloud Media Backup
 description: Beta version. Backs up your scene and gallery files to Mega, chosen by rules. Does not back up the Stash database or the generated files.
 version: 0.1.0
-url: https://github.com/Pouki-dlb/stash-plugins/tree/main/sources/CloudMediaBackup
+url: https://discourse.stashapp.cc/t/cloud-media-backup/24990
 
 exec:
   - python3
