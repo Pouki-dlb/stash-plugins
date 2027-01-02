@@ -1457,11 +1457,37 @@ div.react-datepicker {
   & a { background-color: var(--custom-darker); }
 }
 
+/* Barres de progression (tâches, Taggers, migration) : un tube néon qui s'allume.
+   Rose au début, son cœur s'éclaire jusqu'au bout, où le halo est le plus fort. */
 .progress {
+  isolation: isolate;
+  overflow: visible;
+  border-radius: 999px;
   background-color: var(--custom-gray);
 
   > .progress-bar {
-    background-color: var(--custom-pink);
+    position: relative;
+    overflow: visible;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--custom-pink), transparent),
+      linear-gradient(var(--custom-pink), var(--neon-core) 35% 65%, var(--custom-pink));
+    box-shadow: var(--neon-text);
+    color: var(--custom-darker);
+    font-weight: 700;
+    text-shadow: 0 0 2px var(--neon-core), 0 0 4px var(--neon-core), 0 0 6px var(--neon-core); /* lisible aussi sur le gris, vers 0 % */
+    animation: none;
+
+    /* Halo du bout, derrière la barre */
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 auto;
+      width: min(18px, 100%);
+      border-radius: 999px;
+      box-shadow: 0 0 8px 1px var(--neon-core-soft),
+        0 0 22px 5px color-mix(in srgb, var(--custom-pink) 60%, transparent);
+    }
   }
 }
 
@@ -1614,21 +1640,43 @@ div.react-datepicker {
 /* =============================================================================
    16. LECTEUR VIDÉO (Video.js)
    ========================================================================== */
+/* Un seul fond flouté derrière les boutons de gauche, un autre derrière ceux de droite.
+   L'élément vide que Stash cache entre les deux groupes sert de repère : ses bords
+   donnent la fin du premier fond et le début du second. */
 .video-js .vjs-control-bar {
-  .vjs-skip-button,
-  .vjs-play-control,
-  .vjs-seek-button,
-  .vjs-mute-control,
-  .vjs-time-control {
-    background-color: color-mix(in srgb, var(--custom-darker) 35%, transparent);
-    -webkit-backdrop-filter: blur(2px);
-    backdrop-filter: blur(2px);
+  isolation: isolate;
+
+  &::before {
+    z-index: -1;
+  }
+
+  .vjs-custom-control-spacer {
+    display: block;
+    flex: auto;
+    anchor-name: --controls-gap;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 999px;
+      background-color: color-mix(in srgb, var(--custom-darker) 35%, transparent);
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+    }
+
+    &::before {
+      inset: 0 anchor(--controls-gap left) 0 0;
+    }
+
+    &::after {
+      inset: 0 0 0 anchor(--controls-gap right);
+    }
   }
 
   .vjs-duration {
     padding-right: 0.7em;
-    border-top-right-radius: 999px;
-    border-bottom-right-radius: 999px;
   }
 }
 
@@ -1636,13 +1684,6 @@ div.react-datepicker {
 .video-js .vjs-menu li.vjs-menu-item.vjs-selected {
   background-color: var(--custom-darker);
   color: var(--custom-pink);
-}
-
-/* Premier bouton de la barre : « précédent » dans une file, sinon « lecture » */
-.video-js.vjs-skip-buttons-prev .vjs-control-bar .vjs-skip-button.vjs-icon-previous-item,
-.video-js:not(.vjs-skip-buttons-prev) .vjs-control-bar .vjs-play-control {
-  border-top-left-radius: 999px;
-  border-bottom-left-radius: 999px;
 }
 
 

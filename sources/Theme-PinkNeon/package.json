@@ -1,6 +1,6 @@
 {
   "name": "theme-pinkneon",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Pink Neon is a dark theme for Stash, with a soft pink glow where it matters.",
   "main": "./PinkNeon.css",
   "scripts": {
