@@ -1,5 +1,6 @@
 node_modules/
 dist/
+audit/
 todo.txt
 a-uniformiser.md
 archive/
